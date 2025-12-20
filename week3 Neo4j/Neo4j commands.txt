@@ -1,0 +1,408 @@
+// 新增节点类型约束
+CREATE CONSTRAINT cell_type_name_unique FOR (c:CellType) REQUIRE c.name IS UNIQUE;
+CREATE CONSTRAINT tissue_name_unique FOR (t:Tissue) REQUIRE t.name IS UNIQUE;
+CREATE CONSTRAINT organ_name_unique FOR (o:Organ) REQUIRE o.name IS UNIQUE;
+CREATE CONSTRAINT organism_name_unique FOR (org:Organism) REQUIRE org.name IS UNIQUE;
+CREATE CONSTRAINT pathway_name_unique FOR (p:Pathway) REQUIRE p.name IS UNIQUE;
+CREATE CONSTRAINT compound_name_unique FOR (c:Compound) REQUIRE c.name IS UNIQUE;
+CREATE CONSTRAINT receptor_name_unique FOR (r:Receptor) REQUIRE r.name IS UNIQUE;
+
+// 新增组织/器官节点
+CREATE (:Organ {name: 'liver', type: 'glandular'});
+CREATE (:Organ {name: 'heart', type: 'muscular'});
+CREATE (:Organ {name: 'kidney', type: 'excretory'});
+CREATE (:Organ {name: 'brain', type: 'nervous'});
+CREATE (:Organ {name: 'lung', type: 'respiratory'});
+CREATE (:Organ {name: 'stomach', type: 'digestive'});
+CREATE (:Organ {name: 'intestine', type: 'digestive'});
+CREATE (:Organ {name: 'pancreas', type: 'endocrine'});
+CREATE (:Organ {name: 'spleen', type: 'lymphatic'});
+CREATE (:Organ {name: 'adrenal gland', type: 'endocrine'});
+
+// 新增组织类型节点
+CREATE (:Tissue {name: 'myocardium', organ: 'heart'});
+CREATE (:Tissue {name: 'hepatocytes', organ: 'liver'});
+CREATE (:Tissue {name: 'renal cortex', organ: 'kidney'});
+CREATE (:Tissue {name: 'cerebral cortex', organ: 'brain'});
+CREATE (:Tissue {name: 'epidermis', organ: 'skin'});
+CREATE (:Tissue {name: 'gastric mucosa', organ: 'stomach'});
+CREATE (:Tissue {name: 'placenta', type: 'fetal'});
+CREATE (:Tissue {name: 'erythrocyte membrane', cell: 'red blood cell'});
+
+// 新增细胞类型节点
+CREATE (:CellType {name: 'hepatocyte', function: 'metabolism'});
+CREATE (:CellType {name: 'cardiomyocyte', function: 'contraction'});
+CREATE (:CellType {name: 'erythrocyte', function: 'oxygen transport'});
+CREATE (:CellType {name: 'leukocyte', function: 'immune defense'});
+CREATE (:CellType {name: 'platelet', function: 'coagulation'});
+CREATE (:CellType {name: 'neuron', function: 'signal transmission'});
+CREATE (:CellType {name: 'fibroblast', function: 'connective tissue'});
+CREATE (:CellType {name: 'lymphocyte', function: 'immune response'});
+CREATE (:CellType {name: 'macrophage', function: 'phagocytosis'});
+CREATE (:CellType {name: 'ameloblast', function: 'enamel formation'});
+
+// 新增生物体节点
+CREATE (:Organism {name: 'Rattus norvegicus', common_name: 'rat', type: 'mammal'});
+CREATE (:Organism {name: 'Mus musculus', common_name: 'mouse', type: 'mammal'});
+CREATE (:Organism {name: 'Canis lupus familiaris', common_name: 'dog', type: 'mammal'});
+CREATE (:Organism {name: 'Oryctolagus cuniculus', common_name: 'rabbit', type: 'mammal'});
+CREATE (:Organism {name: 'Homo sapiens', common_name: 'human', type: 'mammal'});
+CREATE (:Organism {name: 'Bos taurus', common_name: 'cattle', type: 'mammal'});
+CREATE (:Organism {name: 'Sus scrofa domesticus', common_name: 'pig', type: 'mammal'});
+CREATE (:Organism {name: 'Gallus gallus domesticus', common_name: 'chicken', type: 'bird'});
+CREATE (:Organism {name: 'Xenopus laevis', common_name: 'African clawed frog', type: 'amphibian'});
+
+// 新增更多酶节点（从文档中提取）
+CREATE (:Enzyme {name: 'acetyl CoA synthetase', ec_number: '6.2.1.1'});
+CREATE (:Enzyme {name: 'acid phosphatase', ec_number: '3.1.3.2'});
+CREATE (:Enzyme {name: 'aconitate hydratase', ec_number: '4.2.1.3'});
+CREATE (:Enzyme {name: 'aldehyde dehydrogenase', ec_number: '1.2.1.3'});
+CREATE (:Enzyme {name: 'aldehyde reductase', ec_number: '1.1.1.21'});
+CREATE (:Enzyme {name: 'arylsulfatase', ec_number: '3.1.6.1'});
+CREATE (:Enzyme {name: 'beta-galactosidase', ec_number: '3.2.1.23'});
+CREATE (:Enzyme {name: 'beta-glucuronidase', ec_number: '3.2.1.31'});
+CREATE (:Enzyme {name: 'carbonic anhydrase', ec_number: '4.2.1.1'});
+CREATE (:Enzyme {name: 'casein kinase', ec_number: '2.7.11.1'});
+CREATE (:Enzyme {name: 'catalase', ec_number: '1.11.1.6'});
+CREATE (:Enzyme {name: 'chitosanase', ec_number: '3.2.1.132'});
+CREATE (:Enzyme {name: 'cholinesterase', ec_number: '3.1.1.8'});
+CREATE (:Enzyme {name: 'creatine kinase', ec_number: '2.7.3.2'});
+CREATE (:Enzyme {name: 'dipeptidase', ec_number: '3.4.13.11'});
+CREATE (:Enzyme {name: 'glucokinase', ec_number: '2.7.1.2'});
+CREATE (:Enzyme {name: 'glutamine synthetase', ec_number: '6.3.1.2'});
+CREATE (:Enzyme {name: 'glyceraldehyde-3-phosphate dehydrogenase', ec_number: '1.2.1.12'});
+CREATE (:Enzyme {name: 'glycogen phosphorylase', ec_number: '2.4.1.1'});
+CREATE (:Enzyme {name: 'hexokinase', ec_number: '2.7.1.1'});
+CREATE (:Enzyme {name: 'invertase', ec_number: '3.2.1.26'});
+CREATE (:Enzyme {name: 'kallikrein', ec_number: '3.4.21.35'});
+CREATE (:Enzyme {name: 'lipase', ec_number: '3.1.1.3'});
+CREATE (:Enzyme {name: 'lysozyme', ec_number: '3.2.1.17'});
+CREATE (:Enzyme {name: 'malathion esterase', classification: 'A and B esterases'});
+CREATE (:Enzyme {name: 'mannosidase', ec_number: '3.2.1.24'});
+CREATE (:Enzyme {name: 'monoamine oxidase', ec_number: '1.4.3.4'});
+CREATE (:Enzyme {name: 'nitroreductase', ec_number: '1.7.1.-'});
+CREATE (:Enzyme {name: 'pepsin', ec_number: '3.4.23.1'});
+CREATE (:Enzyme {name: 'pepsinogen', precursor_of: 'pepsin'});
+CREATE (:Enzyme {name: 'peptidyltransferase', activity: 'ribosomal'});
+CREATE (:Enzyme {name: 'phosphatidate phosphohydrolase', ec_number: '3.1.3.4'});
+CREATE (:Enzyme {name: 'phospholipase A2', ec_number: '3.1.1.4'});
+CREATE (:Enzyme {name: 'ribonuclease', ec_number: '3.1.27.5'});
+CREATE (:Enzyme {name: 'superoxide dismutase', ec_number: '1.15.1.1'});
+CREATE (:Enzyme {name: 'tryptophan pyrrolase', ec_number: '1.13.11.11'});
+CREATE (:Enzyme {name: 'tyrosine aminotransferase', ec_number: '2.6.1.5'});
+CREATE (:Enzyme {name: 'UDP-glucuronyltransferase', ec_number: '2.4.1.17'});
+
+// 新增更多药物/化合物节点
+CREATE (:Drug {name: '5,6-dihydroxytryptamine', type: 'neurotoxin', target: 'serotonergic neurons'});
+CREATE (:Drug {name: 'AH8165', type: 'muscle relaxant'});
+CREATE (:Drug {name: 'alpha-bisabolol', type: 'natural product', source: 'camomile'});
+CREATE (:Drug {name: 'alpha-naphthoflavone', type: 'enzyme modulator'});
+CREATE (:Drug {name: 'AMO-1618', type: 'plant growth retardant'});
+CREATE (:Drug {name: 'BA 1', chemical_name: 'N-(2-cyanoethylene)-urea', molecular_weight: '111.104'});
+CREATE (:Drug {name: 'carbidine', type: 'antipsychotic'});
+CREATE (:Drug {name: 'clonidine', type: 'alpha-2 agonist', use: 'hypertension'});
+CREATE (:Drug {name: 'cyanide', type: 'toxic compound', mechanism: 'cytochrome oxidase inhibition'});
+CREATE (:Drug {name: 'dexamethasone', type: 'glucocorticoid'});
+CREATE (:Drug {name: 'dichloroethane', type: 'solvent', toxicity: 'hepatotoxic'});
+CREATE (:Drug {name: 'etafenone', type: 'coronary vasodilator'});
+CREATE (:Drug {name: 'guanethidine', type: 'antihypertensive'});
+CREATE (:Drug {name: 'hydrocortisone', type: 'corticosteroid'});
+CREATE (:Drug {name: 'isocarboxazid', type: 'MAO inhibitor'});
+CREATE (:Drug {name: 'lorazepam', type: 'benzodiazepine'});
+CREATE (:Drug {name: 'methotrexate', type: 'antifolate', use: 'chemotherapy'});
+CREATE (:Drug {name: 'minoxidil', type: 'vasodilator', use: 'hypertension, alopecia'});
+CREATE (:Drug {name: 'neostigmine', type: 'cholinesterase inhibitor'});
+CREATE (:Drug {name: 'nitrofurazone', type: 'antibacterial'});
+CREATE (:Drug {name: 'octanoic acid', type: 'fatty acid'});
+CREATE (:Drug {name: 'oligomycin', type: 'ATP synthase inhibitor'});
+CREATE (:Drug {name: 'oxazepam', type: 'benzodiazepine'});
+CREATE (:Drug {name: 'physostigmine', type: 'cholinesterase inhibitor'});
+CREATE (:Drug {name: 'reserpine', type: 'antihypertensive'});
+CREATE (:Drug {name: 'RMI 61140', type: 'neuroleptic'});
+CREATE (:Drug {name: 'RMI 61144', type: 'neuroleptic'});
+CREATE (:Drug {name: 'RMI 61280', type: 'neuroleptic'});
+CREATE (:Drug {name: 'Sch 1000', chemical_name: '(8r)-3alpha-hydroxy-8-isopropyl-1alphaH-tropanium bromide', type: 'anticholinergic'});
+CREATE (:Drug {name: 'securinine', type: 'alkaloid', source: 'Securinega suffruticosa'});
+CREATE (:Drug {name: 'spironolactone', type: 'aldosterone antagonist'});
+CREATE (:Drug {name: 'strychnine', type: 'alkaloid', action: 'glycine receptor antagonist'});
+CREATE (:Drug {name: 'trimethoprim', type: 'antibacterial'});
+CREATE (:Drug {name: 'urea', type: 'metabolite'});
+
+// 新增化合物节点
+CREATE (:Compound {name: '2,3-diphosphoglycerate', abbreviation: '2,3-DPG', function: 'oxygen affinity modulator'});
+CREATE (:Compound {name: '2,4-dinitrophenol', abbreviation: 'DNP', action: 'uncoupler of oxidative phosphorylation'});
+CREATE (:Compound {name: 'acetylcholine', type: 'neurotransmitter'});
+CREATE (:Compound {name: 'adenosine triphosphate', abbreviation: 'ATP', function: 'energy currency'});
+CREATE (:Compound {name: 'cAMP', full_name: 'cyclic adenosine monophosphate', function: 'second messenger'});
+CREATE (:Compound {name: 'cholesterol', type: 'lipid', function: 'membrane component'});
+CREATE (:Compound {name: 'coenzyme A', abbreviation: 'CoA', function: 'acyl group carrier'});
+CREATE (:Compound {name: 'creatine phosphate', function: 'energy reservoir'});
+CREATE (:Compound {name: 'dihydrofolate', cofactor: 'tetrahydrofolate precursor'});
+CREATE (:Compound {name: 'formate', metabolite_of: 'methanol'});
+CREATE (:Compound {name: 'glutathione', abbreviation: 'GSH', function: 'antioxidant'});
+CREATE (:Compound {name: 'glycogen', type: 'polysaccharide', function: 'energy storage'});
+CREATE (:Compound {name: 'heme', function: 'oxygen binding'});
+CREATE (:Compound {name: 'histamine', type: 'inflammatory mediator'});
+CREATE (:Compound {name: 'linoleic acid', type: 'omega-6 fatty acid'});
+CREATE (:Compound {name: 'NAD+', full_name: 'nicotinamide adenine dinucleotide', function: 'redox cofactor'});
+CREATE (:Compound {name: 'NADH', reduced_form: 'NAD+'});
+CREATE (:Compound {name: 'NADP+', full_name: 'nicotinamide adenine dinucleotide phosphate'});
+CREATE (:Compound {name: 'phosphatidylcholine', type: 'phospholipid'});
+CREATE (:Compound {name: 'phosphatidylethanolamine', type: 'phospholipid'});
+CREATE (:Compound {name: 'phosphatidylserine', type: 'phospholipid'});
+CREATE (:Compound {name: 'plasminogen', precursor_of: 'plasmin'});
+CREATE (:Compound {name: 'prostaglandin E2', type: 'eicosanoid'});
+CREATE (:Compound {name: 'serotonin', chemical_name: '5-hydroxytryptamine', type: 'neurotransmitter'});
+CREATE (:Compound {name: 'sphingomyelin', type: 'sphingolipid'});
+CREATE (:Compound {name: 'taurine', type: 'amino acid derivative'});
+CREATE (:Compound {name: 'thrombin', function: 'coagulation factor'});
+CREATE (:Compound {name: 'triglyceride', type: 'lipid', function: 'energy storage'});
+
+// 新增受体节点
+CREATE (:Receptor {name: 'alpha-adrenergic receptor', types: 'α1, α2'});
+CREATE (:Receptor {name: 'beta-adrenergic receptor', types: 'β1, β2, β3'});
+CREATE (:Receptor {name: 'dopamine receptor', classes: 'D1-D5'});
+CREATE (:Receptor {name: 'GABA receptor', types: 'GABA_A, GABA_B'});
+CREATE (:Receptor {name: 'glutamate receptor', types: 'NMDA, AMPA, kainate'});
+CREATE (:Receptor {name: 'glycine receptor', inhibitory: true});
+CREATE (:Receptor {name: 'histamine receptor', types: 'H1, H2, H3'});
+CREATE (:Receptor {name: 'muscarinic acetylcholine receptor', types: 'M1-M5'});
+CREATE (:Receptor {name: 'nicotinic acetylcholine receptor', ligand_gated: true});
+CREATE (:Receptor {name: 'opioid receptor', types: 'μ, δ, κ'});
+CREATE (:Receptor {name: 'serotonin receptor', types: '5-HT1 to 5-HT7'});
+CREATE (:Receptor {name: 'tetrodotoxin receptor', target: 'sodium channel'});
+
+// 新增血红蛋白变体
+CREATE (:Protein {name: 'hemoglobin A', type: 'normal adult hemoglobin'});
+CREATE (:Protein {name: 'hemoglobin Köln', mutation: 'β98 Val→Met', property: 'unstable'});
+CREATE (:Protein {name: 'hemoglobin Manitoba', mutation: 'α102 Ser→Arg'});
+CREATE (:Protein {name: 'hemoglobin Rahere', mutation: 'β82 Lys→Thr', property: 'high oxygen affinity'});
+CREATE (:Protein {name: 'hemoglobin S', mutation: 'β6 Glu→Val', disease: 'sickle cell anemia'});
+CREATE (:Protein {name: 'hemoglobin Tak', mutation: 'elongated β chain', property: 'low P50'});
+CREATE (:Protein {name: 'myoglobin', function: 'oxygen storage in muscle'});
+CREATE (:Protein {name: 'myohemerythrin', source: 'marine invertebrates'});
+CREATE (:Protein {name: 'hemerythrin', source: 'marine invertebrates'});
+
+// 新增更多疾病节点
+CREATE (:Disease {name: 'aplastic anemia', category: 'hematological'});
+CREATE (:Disease {name: 'autism', category: 'neurodevelopmental'});
+CREATE (:Disease {name: 'burns', category: 'traumatic'});
+CREATE (:Disease {name: 'carcinomatosis', category: 'oncological'});
+CREATE (:Disease {name: 'cerebral hemorrhage', category: 'cerebrovascular'});
+CREATE (:Disease {name: 'cholestasis', category: 'hepatobiliary'});
+CREATE (:Disease {name: 'coeliac disease', category: 'autoimmune'});
+CREATE (:Disease {name: 'cryptorchidism', category: 'reproductive'});
+CREATE (:Disease {name: 'Ehlers-Danlos syndrome', type: 'V (X-linked)', defect: 'lysyl oxidase deficiency'});
+CREATE (:Disease {name: 'epilepsy', category: 'neurological'});
+CREATE (:Disease {name: 'gastric ulcer', category: 'gastrointestinal'});
+CREATE (:Disease {name: 'hemochromatosis', category: 'metabolic'});
+CREATE (:Disease {name: 'mannosidosis', defect: 'alpha-mannosidase deficiency'});
+CREATE (:Disease {name: 'mast cell disease', category: 'hematological'});
+CREATE (:Disease {name: 'multiple endocrine adenomatosis', types: 'I and II'});
+CREATE (:Disease {name: 'myositis', category: 'muscular'});
+CREATE (:Disease {name: 'paroxysmal nocturnal hemoglobinuria', abbreviation: 'PNH'});
+CREATE (:Disease {name: 'periarteritis nodosa', category: 'vasculitis'});
+CREATE (:Disease {name: 'pheochromocytoma', category: 'endocrine'});
+CREATE (:Disease {name: 'porphyria', cause: 'hexachlorobenzene exposure'});
+CREATE (:Disease {name: 'psoriasis', category: 'dermatological'});
+CREATE (:Disease {name: 'pulmonary edema', category: 'respiratory'});
+CREATE (:Disease {name: 'rheumatoid arthritis', category: 'autoimmune'});
+CREATE (:Disease {name: 'sarcoidosis', category: 'granulomatous'});
+CREATE (:Disease {name: 'septic abortion', complication: 'bacterial myositis'});
+CREATE (:Disease {name: 'sudden death syndrome', category: 'cardiac'});
+
+// 新增生理过程节点
+CREATE (:PhysiologicalProcess {name: 'acid secretion', site: 'stomach'});
+CREATE (:PhysiologicalProcess {name: 'blood coagulation', cascade: 'intrinsic and extrinsic'});
+CREATE (:PhysiologicalProcess {name: 'cell division', phases: 'G1, S, G2, M'});
+CREATE (:PhysiologicalProcess {name: 'DNA replication', enzymes: 'DNA polymerase, helicase'});
+CREATE (:PhysiologicalProcess {name: 'erythropoiesis', regulator: 'erythropoietin'});
+CREATE (:PhysiologicalProcess {name: 'gastric emptying', regulation: 'neural and hormonal'});
+CREATE (:PhysiologicalProcess {name: 'glycogenolysis', activator: 'glucagon, epinephrine'});
+CREATE (:PhysiologicalProcess {name: 'glycolysis', atp_yield: '2 ATP per glucose'});
+CREATE (:PhysiologicalProcess {name: 'immune response', types: 'humoral, cellular'});
+CREATE (:PhysiologicalProcess {name: 'lipolysis', activator: 'catecholamines'});
+CREATE (:PhysiologicalProcess {name: 'neurotransmission', types: 'chemical, electrical'});
+CREATE (:PhysiologicalProcess {name: 'osmoregulation', organs: 'kidney, skin, gills'});
+CREATE (:PhysiologicalProcess {name: 'oxygen transport', carriers: 'hemoglobin, hemocyanin'});
+CREATE (:PhysiologicalProcess {name: 'photosynthesis', phases: 'light-dependent, Calvin cycle'});
+CREATE (:PhysiologicalProcess {name: 'protein synthesis', stages: 'initiation, elongation, termination'});
+CREATE (:PhysiologicalProcess {name: 'thermoregulation', mechanisms: 'vasodilation, sweating, shivering'});
+
+// 新增实验方法/技术节点
+CREATE (:Method {name: 'affinity chromatography', principle: 'specific binding'});
+CREATE (:Method {name: 'circular dichroism', application: 'protein secondary structure'});
+CREATE (:Method {name: 'electrophoresis', types: 'SDS-PAGE, agarose gel'});
+CREATE (:Method {name: 'electron spin resonance', abbreviation: 'ESR', application: 'free radical detection'});
+CREATE (:Method {name: 'enzyme-linked immunosorbent assay', abbreviation: 'ELISA'});
+CREATE (:Method {name: 'fluorescence spectroscopy', application: 'protein folding'});
+CREATE (:Method {name: 'gas chromatography', coupling: 'mass spectrometry'});
+CREATE (:Method {name: 'high-performance liquid chromatography', abbreviation: 'HPLC'});
+CREATE (:Method {name: 'immunohistochemistry', application: 'tissue antigen localization'});
+CREATE (:Method {name: 'isoelectric focusing', principle: 'pH gradient separation'});
+CREATE (:Method {name: 'kinetic light scattering', application: 'macromolecular interactions'});
+CREATE (:Method {name: 'nuclear magnetic resonance', abbreviation: 'NMR', types: '1H, 13C, 15N'});
+CREATE (:Method {name: 'polarography', application: 'electrochemical analysis'});
+CREATE (:Method {name: 'radioimmunoassay', abbreviation: 'RIA', principle: 'competitive binding'});
+CREATE (:Method {name: 'stopped-flow spectroscopy', application: 'fast reaction kinetics'});
+CREATE (:Method {name: 'thin-layer chromatography', abbreviation: 'TLC'});
+CREATE (:Method {name: 'ultracentrifugation', types: 'analytical, preparative'});
+CREATE (:Method {name: 'western blot', application: 'protein detection'});
+
+// 新增生化通路节点
+CREATE (:Pathway {name: 'arachidonic acid metabolism', products: 'prostaglandins, leukotrienes'});
+CREATE (:Pathway {name: 'bile acid synthesis', location: 'liver'});
+CREATE (:Pathway {name: 'cholesterol biosynthesis', rate_limiting: 'HMG-CoA reductase'});
+CREATE (:Pathway {name: 'citric acid cycle', aka: 'Krebs cycle, TCA cycle'});
+CREATE (:Pathway {name: 'coagulation cascade', factors: 'I-XIII'});
+CREATE (:Pathway {name: 'complement system', pathways: 'classical, alternative, lectin'});
+CREATE (:Pathway {name: 'fatty acid oxidation', location: 'mitochondria'});
+CREATE (:Pathway {name: 'fatty acid synthesis', location: 'cytoplasm'});
+CREATE (:Pathway {name: 'gluconeogenesis', substrates: 'lactate, amino acids, glycerol'});
+CREATE (:Pathway {name: 'glycogen synthesis', key_enzyme: 'glycogen synthase'});
+CREATE (:Pathway {name: 'heme biosynthesis', regulation: 'ALA synthase'});
+CREATE (:Pathway {name: 'pentose phosphate pathway', products: 'NADPH, ribose-5-phosphate'});
+CREATE (:Pathway {name: 'protein degradation', systems: 'ubiquitin-proteasome, lysosomal'});
+CREATE (:Pathway {name: 'purine synthesis', inhibition: 'methotrexate'});
+CREATE (:Pathway {name: 'pyrimidine synthesis', key_enzyme: 'carbamoyl phosphate synthetase'});
+CREATE (:Pathway {name: 'steroidogenesis', substrates: 'cholesterol'});
+CREATE (:Pathway {name: 'urea cycle', disorders: 'hyperammonemia'});
+// 酶在组织中的表达
+MATCH (e:Enzyme {name: 'tyrosine aminotransferase'})
+MATCH (t:Tissue {name: 'hepatocytes'})
+CREATE (e)-[:EXPRESSED_IN {level: 'high', regulation: 'glucocorticoid-inducible'}]->(t);
+
+MATCH (e:Enzyme {name: 'creatine kinase'})
+MATCH (t:Tissue {name: 'myocardium'})
+CREATE (e)-[:EXPRESSED_IN {level: 'high', isoforms: 'CK-MB, CK-MM'}]->(t);
+
+MATCH (e:Enzyme {name: 'acetylcholinesterase'})
+MATCH (t:Tissue {name: 'cerebral cortex'})
+CREATE (e)-[:EXPRESSED_IN {location: 'synaptic cleft', function: 'neurotransmitter degradation'}]->(t);
+
+// 酶在物种中的存在
+MATCH (e:Enzyme {name: 'superoxide dismutase'})
+MATCH (org:Organism {common_name: 'bovine'})
+CREATE (e)-[:FOUND_IN {source: 'erythrocytes', purification: 'homogeneous'}]->(org);
+
+MATCH (e:Enzyme {name: 'chitosanase'})
+MATCH (org:Organism {name: 'Bacillus sp.'})
+CREATE (e)-[:PRODUCED_BY {strain: 'R-4', application: 'cell wall lysis'}]->(org);
+
+// 酶参与通路
+MATCH (e:Enzyme {name: 'glucose-6-phosphate dehydrogenase'})
+MATCH (p:Pathway {name: 'pentose phosphate pathway'})
+CREATE (e)-[:CATALYZES_STEP {step: 'first committed step', regulation: 'NADPH feedback inhibition'}]->(p);
+
+MATCH (e:Enzyme {name: 'cytochrome c'})
+MATCH (p:Pathway {name: 'electron transport chain'})
+CREATE (e)-[:PART_OF {complex: 'III', function: 'electron shuttle'}]->(p);
+
+MATCH (e:Enzyme {name: 'dihydrofolate reductase'})
+MATCH (p:Pathway {name: 'purine synthesis'})
+CREATE (e)-[:PROVIDES_SUBSTRATE {product: 'tetrahydrofolate', inhibition: 'methotrexate'}]->(p);
+
+// 药物靶点关系
+MATCH (d:Drug {name: 'propranolol'})
+MATCH (r:Receptor {name: 'beta-adrenergic receptor'})
+CREATE (d)-[:TARGETS {affinity: 'non-selective', effect: 'antagonism'}]->(r);
+
+MATCH (d:Drug {name: 'chlorpromazine'})
+MATCH (r:Receptor {name: 'dopamine receptor'})
+CREATE (d)-[:TARGETS {subtypes: 'D2', use: 'antipsychotic'}]->(r);
+
+MATCH (d:Drug {name: 'cimetidine'})
+MATCH (r:Receptor {name: 'histamine receptor'})
+CREATE (d)-[:TARGETS {subtype: 'H2', effect: 'gastric acid reduction'}]->(r);
+
+// 疾病-器官关联
+MATCH (dis:Disease {name: 'hepatocellular damage'})
+MATCH (o:Organ {name: 'liver'})
+CREATE (dis)-[:AFFECTS {severity: 'variable', biomarkers: 'ALT, AST, GGT'}]->(o);
+
+MATCH (dis:Disease {name: 'myocardial infarction'})
+MATCH (o:Organ {name: 'heart'})
+CREATE (dis)-[:AFFECTS {pathology: 'ischemic necrosis', location: 'left ventricle'}]->(o);
+
+MATCH (dis:Disease {name: 'renal failure'})
+MATCH (o:Organ {name: 'kidney'})
+CREATE (dis)-[:AFFECTS {types: 'acute, chronic', etiology: 'prerenal, intrinsic, postrenal'}]->(o);
+
+// 化合物在代谢中的作用
+MATCH (c:Compound {name: '2,3-diphosphoglycerate'})
+MATCH (p:Protein {name: 'hemoglobin A'})
+CREATE (c)-[:BINDS_TO {effect: 'decreases oxygen affinity', site: 'central cavity'}]->(p);
+
+MATCH (c:Compound {name: 'ATP'})
+MATCH (e:Enzyme {name: 'Na+, K+-ATPase'})
+CREATE (c)-[:SUBSTRATE_OF {Km: '0.4 mM', function: 'energy source'}]->(e);
+
+MATCH (c:Compound {name: 'glutathione'})
+MATCH (e:Enzyme {name: 'glutathione S-epoxide transferase'})
+CREATE (c)-[:COFACTOR_FOR {reaction: 'conjugation', products: 'mercapturic acids'}]->(e);
+
+// 实验方法应用
+MATCH (m:Method {name: 'circular dichroism'})
+MATCH (p:Protein {name: 'hemoglobin'})
+CREATE (m)-[:USED_TO_STUDY {parameter: 'secondary structure', changes: 'ligand-induced conformational'}]->(p);
+
+MATCH (m:Method {name: 'nuclear magnetic resonance'})
+MATCH (c:Compound {name: 'chloride'})
+CREATE (m)-[:DETECTS {isotope: '35Cl', application: 'binding site identification'}]->(c);
+
+MATCH (m:Method {name: 'stopped-flow spectroscopy'})
+MATCH (e:Enzyme {name: 'glutamate dehydrogenase'})
+CREATE (m)-[:MEASURES {kinetics: 'transient complexes', timescale: 'milliseconds'}]->(e);
+
+// 物种作为模型
+MATCH (org:Organism {common_name: 'rat'})
+MATCH (dis:Disease {name: 'hypertension'})
+CREATE (org)-[:MODEL_FOR {strain: 'spontaneously hypertensive', validity: 'good'}]->(dis);
+
+MATCH (org:Organism {common_name: 'mouse'})
+MATCH (dis:Disease {name: 'diabetes'})
+CREATE (org)-[:MODEL_FOR {strains: 'db/db, ob/ob', type: 'type 2 diabetes'}]->(dis);
+
+MATCH (org:Organism {common_name: 'rabbit'})
+MATCH (dis:Disease {name: 'atherosclerosis'})
+CREATE (org)-[:MODEL_FOR {induction: 'high cholesterol diet', susceptibility: 'high'}]->(dis);
+
+// 组织作为酶来源
+MATCH (t:Tissue {name: 'hepatocytes'})
+MATCH (e:Enzyme {name: 'cytochrome P450'})
+CREATE (t)-[:PRODUCES {location: 'endoplasmic reticulum', induction: 'phenobarbital'}]->(e);
+
+MATCH (t:Tissue {name: 'renal cortex'})
+MATCH (e:Enzyme {name: 'renin'})
+CREATE (t)-[:PRODUCES {cells: 'juxtaglomerular', regulation: 'blood pressure'}]->(e);
+
+MATCH (t:Tissue {name: 'gastric mucosa'})
+MATCH (e:Enzyme {name: 'pepsinogen'})
+CREATE (t)-[:PRODUCES {cells: 'chief cells', activation: 'low pH'}]->(e);
+
+// pH对酶活性的影响
+MATCH (e:Enzyme {name: 'pepsin'})
+CREATE (e)-[:HAS_OPTIMAL_PH {value: '2.0', range: '1.5-2.5', function: 'protein digestion'}]->(:pHCondition {condition: 'acidic'});
+
+MATCH (e:Enzyme {name: 'trypsin'})
+CREATE (e)-[:HAS_OPTIMAL_PH {value: '8.0', range: '7.5-8.5', activation: 'enteropeptidase'}]->(:pHCondition {condition: 'alkaline'});
+
+MATCH (e:Enzyme {name: 'phosphofructokinase'})
+CREATE (e)-[:REGULATED_BY_PH {effect: 'inhibition at low pH', mechanism: 'allosteric'}]->(:pHCondition {condition: 'acidosis'});
+
+// 温度对酶活性的影响
+MATCH (e:Enzyme {name: 'thermolysin'})
+CREATE (e)-[:THERMOSTABLE {temperature: '80°C', source: 'thermophilic bacteria'}]->(:TemperatureCondition {range: '60-85°C'});
+
+MATCH (e:Enzyme {name: 'RNA polymerase'})
+CREATE (e)-[:HAS_Q10 {value: '2.0', meaning: 'doubles activity per 10°C increase'}]->(:TemperatureCondition {physiological: '37°C'});
+
+// 金属离子辅因子
+MATCH (e:Enzyme {name: 'carbonic anhydrase'})
+CREATE (e)-[:REQUIRES_COFACTOR {cofactor: 'zinc', function: 'hydroxide generation', inhibition: 'acetazolamide'}]->(:MetalIon {symbol: 'Zn²⁺'});
+
+MATCH (e:Enzyme {name: 'superoxide dismutase'})
+CREATE (e)-[:REQUIRES_COFACTOR {cofactor: 'copper-zinc', isoforms: 'Cu/Zn-SOD, Mn-SOD, Fe-SOD'}]->(:MetalIon {symbol: 'Cu²⁺/Zn²⁺'});
+
+MATCH (e:Enzyme {name: 'catalase'})
+CREATE (e)-[:REQUIRES_COFACTOR {cofactor: 'heme iron', reaction: '2H₂O₂ → 2H₂O + O₂'}]->(:MetalIon {symbol: 'Fe³⁺'});
